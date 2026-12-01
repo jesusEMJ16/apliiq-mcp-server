@@ -19,7 +19,7 @@ export class ApliiqClient {
     this.sharedSecret = sharedSecret;
   }
 
-  // ── Core request method ──────────────────────────────────────────────────
+  // �� Core request method ��������������������������������������������������
 
   private async request<T>(
     method: "GET" | "POST" | "PUT" | "DELETE",
@@ -53,23 +53,28 @@ export class ApliiqClient {
     return text ? (JSON.parse(text) as T) : ({} as T);
   }
 
-  // ── Products ─────────────────────────────────────────────────────────────
+  // �� Products �������������������������������������������������������������
 
   listProducts(): Promise<ApliiqProduct[]> {
     return this.request<ApliiqProduct[]>("GET", "/api/Product/");
   }
 
   getProduct(productId: number): Promise<ApliiqProduct> {
-    return this.request<ApliiqProduct>("GET", `/api/Product/${productId}`);
+    return this.request<ApliiqProduct>("GET", `/v1/Product/${productId}`);
   }
 
-  // ── Artwork ──────────────────────────────────────────────────────────────
+  getProductsByStyle(styleCode: string): Promise<{ Products: ApliiqProduct[] }> {
+    const query = new URLSearchParams({ StyleCode: styleCode });
+    return this.request("GET", `/v1/Products?${query}`);
+  }
+
+  // �� Artwork ��������������������������������������������������������������
 
   uploadArtwork(payload: ArtworkUploadPayload): Promise<ArtworkUploadResult> {
     return this.request<ArtworkUploadResult>("POST", "/v1/Artwork", payload);
   }
 
-  // ── Designs ──────────────────────────────────────────────────────────────
+  // �� Designs ��������������������������������������������������������������
 
   listDesigns(): Promise<ApliiqDesign[]> {
     return this.request<ApliiqDesign[]>("GET", "/api/Design");
@@ -79,7 +84,21 @@ export class ApliiqClient {
     return this.request<ApliiqDesign>("GET", `/api/Design/${designId}`);
   }
 
-  // ── Orders ───────────────────────────────────────────────────────────────
+  saveEmbroidery(payload: {
+    ProductId: number;
+    ProductCode: string;
+    Name: string;
+    ColorId: number;
+    Locations: {
+      Id: number;
+      ImagePath: string;
+      Artworks: { Id: number; Service: "embroidery"; PrintColors: string; Note: string }[];
+    }[];
+  }): Promise<ApliiqDesign & { Variants?: { Name: string; SKU: string }[] }> {
+    return this.request("POST", "/v1/Design", payload);
+  }
+
+  // �� Orders ���������������������������������������������������������������
 
   createOrder(payload: CreateOrderPayload): Promise<ApliiqOrder> {
     return this.request<ApliiqOrder>("POST", "/api/Order", payload);
@@ -97,14 +116,14 @@ export class ApliiqClient {
     return this.request<OrderTracking>("GET", `/api/Order/${orderId}/tracking`);
   }
 
-  // ── Store ─────────────────────────────────────────────────────────────────
+  // �� Store �����������������������������������������������������������������
 
   getStoreProducts(): Promise<unknown[]> {
     return this.request<unknown[]>("GET", "/api/StoreProduct");
   }
 }
 
-// ── Error class ──────────────────────────────────────────────────────────────
+// �� Error class ��������������������������������������������������������������
 
 export class ApliiqApiError extends Error {
   constructor(
@@ -117,21 +136,21 @@ export class ApliiqApiError extends Error {
   }
 }
 
-// ── Shared error handler ──────────────────────────────────────────────────────
+// �� Shared error handler ������������������������������������������������������
 
 export function handleError(error: unknown): string {
   if (error instanceof ApliiqApiError) {
     switch (error.status) {
       case 401:
-        return "Error 401 Unauthorized — verifica tu APP_ID y SHARED_SECRET en apliiq.com/verified/stores.";
+        return "Error 401 Unauthorized - verifica tu APP_ID y SHARED_SECRET en apliiq.com/verified/stores.";
       case 403:
-        return "Error 403 Forbidden — no tienes permiso para este recurso.";
+        return "Error 403 Forbidden - no tienes permiso para este recurso.";
       case 404:
-        return `Error 404 Not Found — el recurso no existe en ${error.endpoint}. Verifica el ID.`;
+        return `Error 404 Not Found - el recurso no existe en ${error.endpoint}. Verifica el ID.`;
       case 429:
-        return "Error 429 Rate Limit — demasiadas solicitudes, espera un momento.";
+        return "Error 429 Rate Limit - demasiadas solicitudes, espera un momento.";
       default:
-        return `Error ${error.status} API — ${error.body || error.message}`;
+        return `Error ${error.status} API - ${error.body || error.message}`;
     }
   }
   return `Error inesperado: ${error instanceof Error ? error.message : String(error)}`;
