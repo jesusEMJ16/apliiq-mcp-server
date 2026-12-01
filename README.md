@@ -1,10 +1,12 @@
 # Chill Monkey · Apliiq
 
-## Preparar La Llave con la cuenta gratuita
+## Primera muestra de La Llave
 
-[Descarga la ficha de producción](https://raw.githubusercontent.com/jesusEMJ16/apliiq-mcp-server/main/room-key.html) y ábrela en tu navegador. Puedes seleccionar el PNG en tu equipo, copiar la nota del bordado en inglés y abrir la camiseta AS Colour 5053 en Apliiq. La vista previa de la ficha funciona en tu dispositivo. La cuenta del proveedor guarda el diseño cuando pulsas **Save design** en su personalizador.
+[Descarga la ficha de producción](https://raw.githubusercontent.com/jesusEMJ16/apliiq-mcp-server/main/room-key.html) y ábrela en tu navegador. Carga la referencia del conjunto y la guía del bordado desde tu equipo. Puedes ampliar el detalle y copiar la consulta en inglés al proveedor.
 
-La propuesta lleva un bordado de 45 mm de alto en el pecho izquierdo. Revisa los colores, los hilos y las tallas en Apliiq antes de enviar el producto a Shopify. Si el panel de tu cuenta pide VIP para mostrar las claves de la API, puedes seguir por el personalizador. [Ayuda oficial del personalizador](https://help.apliiq.com/portal/en/kb/articles/save-order-or-add-a-product-to-your-store)
+La prenda aprobada tiene cuerpo hueso, corte amplio con hombro caído, mangas lisas y cuello de canalé espresso con una sola franja fina crema. La llave y la placa con el monograma CM y el 420 van en el pecho izquierdo. Pide fotos y la referencia del modelo al proveedor antes de seleccionar una base. Las tallas y el bordado de 45 mm de alto quedan sujetos a una muestra física.
+
+Apliiq revisa el arte en su diseñador. Consulta la disponibilidad de la prenda exacta y pide una cotización de una muestra con bordado antes de activar la tienda. [Preparar bordado](https://help.apliiq.com/portal/en/kb/articles/how-to-prepare-artwork-for-custom-embroidery) · [Contactar a Apliiq](https://help.apliiq.com/portal/en/newticket)
 
 ## Comprobar el acceso a la API desde GitHub
 
@@ -15,7 +17,7 @@ Esta opción sirve si tu cuenta ya tiene acceso a la API de Apliiq. Guarda las d
 | `APLIIQ_APP_ID` | API Key de la Custom Store de Apliiq |
 | `APLIIQ_SHARED_SECRET` | Shared Secret de esa misma tienda |
 
-En [Actions → Apliiq](https://github.com/jesusEMJ16/apliiq-mcp-server/actions/workflows/apliiq.yml), elige **Run workflow** sobre **main**. La comprobación manual usa las dos claves solo para consultar el estilo 5053. El resultado indica si se pudo consultar y cuántas coincidencias hubo. El historial de un repositorio público puede ser visible para todos. Los archivos, comentarios, incidencias y solicitudes de cambio son lugares públicos.
+En [Actions → Apliiq](https://github.com/jesusEMJ16/apliiq-mcp-server/actions/workflows/apliiq.yml), elige **Run workflow** sobre **main**. La comprobación manual usa el estilo 5053 como consulta técnica de ejemplo. La prenda de La Llave se selecciona aparte, tras comprobar el cuello y las mangas de la muestra. El resultado indica si se pudo consultar y cuántas coincidencias hubo. El historial de un repositorio público puede ser visible para todos. Los archivos, comentarios, incidencias y solicitudes de cambio son lugares públicos.
 
 ## Usar el conector privado
 
