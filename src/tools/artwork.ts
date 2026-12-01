@@ -78,7 +78,7 @@ Returns:
               text: `✅ Artwork subido:\n\n${JSON.stringify(result, null, 2)}`,
             },
           ],
-          structuredContent: result as Record<string, unknown>,
+          structuredContent: { ...result },
         };
       } catch (error) {
         return {

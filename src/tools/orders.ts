@@ -98,7 +98,7 @@ Error handling:
         const order = await client.getOrder(order_id);
         return {
           content: [{ type: "text", text: JSON.stringify(order, null, 2) }],
-          structuredContent: order as Record<string, unknown>,
+          structuredContent: { ...order },
         };
       } catch (error) {
         return {
@@ -147,7 +147,7 @@ Returns:
           content: [
             { type: "text", text: JSON.stringify(tracking, null, 2) },
           ],
-          structuredContent: tracking as Record<string, unknown>,
+          structuredContent: { ...tracking },
         };
       } catch (error) {
         return {
@@ -274,7 +274,7 @@ Returns:
               text: `✅ Orden creada exitosamente:\n\n${JSON.stringify(order, null, 2)}`,
             },
           ],
-          structuredContent: order as Record<string, unknown>,
+          structuredContent: { ...order },
         };
       } catch (error) {
         return {

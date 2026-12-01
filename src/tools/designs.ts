@@ -104,7 +104,7 @@ Error handling:
         const design = await client.getDesign(design_id);
         return {
           content: [{ type: "text", text: JSON.stringify(design, null, 2) }],
-          structuredContent: design as Record<string, unknown>,
+          structuredContent: { ...design },
         };
       } catch (error) {
         return {

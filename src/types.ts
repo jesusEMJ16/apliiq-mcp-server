@@ -138,6 +138,7 @@ export interface ArtworkUploadResult {
 // ─── MCP Response helpers ──────────────────────────────────────────────────────
 
 export interface McpToolResponse {
+  [key: string]: unknown;
   content: { type: "text"; text: string }[];
   structuredContent?: Record<string, unknown>;
   isError?: boolean;
