@@ -5,7 +5,8 @@ import type { CreateOrderPayload, McpToolResponse } from "../types";
 
 export function registerOrderTools(
   server: McpServer,
-  client: ApliiqClient
+  client: ApliiqClient,
+  allowOrderCreation = false
 ): void {
   // ── apliiq_list_orders ───────────────────────────────────────────────────
   server.registerTool(
@@ -98,7 +99,7 @@ Error handling:
         const order = await client.getOrder(order_id);
         return {
           content: [{ type: "text", text: JSON.stringify(order, null, 2) }],
-          structuredContent: order as Record<string, unknown>,
+          structuredContent: { ...order },
         };
       } catch (error) {
         return {
@@ -147,7 +148,7 @@ Returns:
           content: [
             { type: "text", text: JSON.stringify(tracking, null, 2) },
           ],
-          structuredContent: tracking as Record<string, unknown>,
+          structuredContent: { ...tracking },
         };
       } catch (error) {
         return {
@@ -159,6 +160,8 @@ Returns:
   );
 
   // ── apliiq_create_order ──────────────────────────────────────────────────
+  if (!allowOrderCreation) return;
+
   server.registerTool(
     "apliiq_create_order",
     {
@@ -274,7 +277,7 @@ Returns:
               text: `✅ Orden creada exitosamente:\n\n${JSON.stringify(order, null, 2)}`,
             },
           ],
-          structuredContent: order as Record<string, unknown>,
+          structuredContent: { ...order },
         };
       } catch (error) {
         return {

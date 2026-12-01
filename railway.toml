@@ -1,10 +1,10 @@
 [build]
-builder = "nixpacks"
-buildCommand = "npm install && npm run build"
+builder = "RAILPACK"
+buildCommand = "npm ci --include=dev --ignore-scripts && npm run build"
 
 [deploy]
 startCommand = "node dist/index.js"
 healthcheckPath = "/health"
 healthcheckTimeout = 30
-restartPolicyType = "on_failure"
+restartPolicyType = "ON_FAILURE"
 restartPolicyMaxRetries = 3

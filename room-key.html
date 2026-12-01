@@ -1,0 +1,207 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#211e19">
+  <title>La Llave · Ficha de producción | Chill Monkey</title>
+  <style>
+    :root{color-scheme:light;--ink:#211e19;--paper:#f5f0e5;--brass:#b9904a;--line:rgba(33,30,25,.24);--soft:rgba(33,30,25,.08);--mono:ui-monospace,Consolas,"Liberation Mono",monospace}
+    *{box-sizing:border-box}
+    body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.55 system-ui,-apple-system,"Segoe UI",sans-serif}
+    a{color:inherit;text-underline-offset:.2em}
+    :focus-visible{outline:3px solid var(--ink);outline-offset:4px}
+    .mast{background:var(--ink);color:var(--paper)}
+    .mast-inner,main,footer{width:min(100% - 48px,1080px);margin-inline:auto}
+    .mast-inner{display:flex;align-items:center;justify-content:space-between;gap:1rem;padding:16px 0}
+    .wordmark{font:700 1.35rem/1 Georgia,serif;letter-spacing:-.045em;color:var(--brass)}
+    .folio,.label,dt{font:600 .72rem/1.5 var(--mono);letter-spacing:.075em;text-transform:uppercase}
+    main{padding:clamp(32px,5vw,72px) 0 28px}
+    .intro{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(240px,.9fr);gap:clamp(20px,5vw,96px);align-items:end;margin-bottom:32px}
+    .label{display:block;margin:0 0 .8rem}
+    h1,h2,p{margin:0}
+    h1,h2{font-family:Georgia,"Times New Roman",serif;font-weight:400}
+    h1{font-size:clamp(3.25rem,6.7vw,6.2rem);line-height:.95;letter-spacing:-.07em}
+    h1 em{font-weight:400}
+    h2{font-size:clamp(1.55rem,3vw,2.25rem);line-height:1.13;letter-spacing:-.045em}
+    .intro-actions{justify-self:end;width:min(100%,355px);padding-bottom:.2rem}
+    .intro-actions p{margin-bottom:15px}
+    .button{display:inline-flex;align-items:center;justify-content:center;gap:.8rem;min-height:44px;padding:10px 16px;border:1px solid var(--ink);background:var(--paper);color:var(--ink);border-radius:0;font:650 .88rem/1.3 system-ui,sans-serif;text-decoration:none;cursor:pointer}
+    .button:hover{background:var(--soft)}
+    .primary{background:var(--ink);color:var(--paper)}
+    .primary:hover{background:var(--brass);color:var(--ink)}
+    .grid{border-block:1px solid var(--ink);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+    .preview,.specs{padding:clamp(20px,3.3vw,38px)}
+    .preview{border-right:1px solid var(--line);background:rgba(185,144,74,.07)}
+    .frame{position:relative;margin:24px auto 18px;width:min(100% - 36px,255px);aspect-ratio:38.3/45;display:grid;place-items:center;border:1px dashed rgba(33,30,25,.32)}
+    .frame::before,.frame::after{content:"";position:absolute;pointer-events:none;inset:-1px;border:solid var(--ink);width:15px;height:15px}
+    .frame::before{border-width:2px 0 0 2px}.frame::after{inset:auto -1px -1px auto;border-width:0 2px 2px 0}
+    .frame img{display:block;width:100%;height:100%;object-fit:contain;position:absolute;inset:0}
+    .frame .hint{max-width:17ch;text-align:center;font:normal .86rem/1.55 var(--mono)}
+    .height,.width{position:absolute;background:var(--paper);padding:0 5px;font:.7rem/1.6 var(--mono);white-space:nowrap;color:var(--ink)}
+    .width{bottom:0;left:50%;transform:translate(-50%,50%)}
+    .height{right:0;top:50%;transform:translate(50%,-50%) rotate(-90deg)}
+    .filebar{display:flex;justify-content:center;gap:.5rem;flex-wrap:wrap;margin-top:26px}
+    .file-input{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+    .file-input:focus-visible + label{outline:3px solid var(--ink);outline-offset:4px}
+    .small,.status{font-size:.83rem}
+    .status{text-align:center;margin:8px 0 0;overflow-wrap:anywhere}
+    .status:empty{display:none}
+    .specs dl{margin:15px 0 0}
+    .specs dl div{display:grid;grid-template-columns:7rem minmax(0,1fr);gap:.8rem;padding:10px 0;border-top:1px solid var(--line)}
+    dt{padding-top:.2rem}
+    dd{margin:0}
+    .lower{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(20px,5vw,64px);margin:36px 0}
+    .lower p,.instructions p{margin-top:10px}
+    .variants{width:100%;border-collapse:collapse;margin-top:15px;text-align:left;font-size:.89rem}
+    .variants td,.variants th{border-bottom:1px solid var(--line);padding:9px 3px;vertical-align:top}
+    .variants th{font:600 .72rem/1.4 var(--mono);letter-spacing:.04em;text-transform:uppercase}
+    .variants td:first-child{font-weight:650;white-space:nowrap;padding-right:12px}
+    textarea{margin:13px 0 9px;width:100%;min-height:9.2rem;padding:12px;resize:vertical;border:1px solid var(--line);border-radius:0;background:transparent;color:var(--ink);font:normal .88rem/1.55 var(--mono)}
+    .copy-status{display:inline-block;margin-left:8px;font-size:.85rem}
+    .instructions{border-top:1px solid var(--ink);padding:22px 0}
+    ol{padding-left:1.35rem;margin:14px 0 0}li{padding:3px 0 3px .4rem}li::marker{font-family:var(--mono)}
+    footer{border-top:1px solid var(--line);padding:14px 0 28px;font-size:.82rem}
+    [hidden]{display:none!important}
+    @media(max-width:740px){.mast-inner,main,footer{width:min(100% - 32px,570px)}.intro,.grid,.lower{grid-template-columns:1fr}.intro{gap:17px}.intro-actions{justify-self:start;width:100%}.preview{border:0;border-bottom:1px solid var(--line)}.specs{padding-inline:0}.lower{gap:30px}.folio{font-size:.64rem}.frame{max-width:198px}}
+    @media print{.mast{background:transparent;color:var(--ink)}.wordmark{color:var(--ink)}.mast-inner,main,footer{width:100%}main{padding:12px 0}.intro,.lower{gap:20px;margin:12px 0}.grid,.lower,.intro{display:grid;grid-template-columns:1fr 1fr}.frame{width:80px;margin:12px auto}.preview,.specs{padding:10px}.filebar,.button,.copy-status,.status,.hint,footer,.instructions{display:none!important}h1{font-size:34pt}.specs dl div{padding:3px}.preview{border:0}.grid,.lower{break-inside:avoid}textarea{min-height:8em;resize:none}}
+  </style>
+</head>
+<body>
+  <header class="mast"><div class="mast-inner"><span class="wordmark">CHILL MONKEY</span><span class="folio">Ficha de producción</span></div></header>
+  <main>
+    <div class="intro">
+      <div><p class="label">La Llave · Camiseta bordada</p><h1 lang="en">The Room<br><em>Key Tee</em></h1></div>
+      <div class="intro-actions"><p>Una llave de hotel en el pecho izquierdo, sobre la camiseta de cuello y puños a contraste <strong>AS Colour Staple Ringer Tee 5053</strong>.</p><a class="button primary" href="https://www.apliiq.com/customize/mens/tshirts/Staple-Ringer-Tee" target="_blank" rel="noopener noreferrer">Abrir modelo en Apliiq <span aria-hidden="true">↗</span></a></div>
+    </div>
+    <div class="grid">
+      <section class="preview" aria-labelledby="art-title">
+        <h2 id="art-title">Arte del bordado</h2>
+        <div class="frame">
+          <span class="hint" id="hint">Selecciona el PNG para ver el arte aquí.</span>
+          <img id="art" alt="Vista previa del archivo de bordado seleccionado" hidden>
+          <span class="width">38,3 mm</span><span class="height">45 mm</span>
+        </div>
+        <div class="filebar">
+          <input class="file-input" id="file" type="file" accept=".png,image/png" aria-describedby="file-help">
+          <label for="file" class="button" id="pick">Elegir PNG</label>
+          <a class="button primary" id="download" download="Chill-Monkey-La-Llave-Bordado-45mm.png" hidden>Descargar PNG</a>
+        </div>
+        <p class="status" id="file-help">La vista previa se abre en tu dispositivo.</p>
+        <p class="status" id="file-status" aria-live="polite" role="status"></p>
+      </section>
+      <section class="specs" aria-labelledby="spec-title">
+        <h2 id="spec-title">Cómo va en la prenda</h2>
+        <dl>
+          <div><dt>Técnica</dt><dd>Bordado plano.</dd></div>
+          <div><dt>Ubicación</dt><dd>Pecho izquierdo de quien lleva la camiseta.</dd></div>
+          <div><dt>Medidas</dt><dd>45 mm de alto × 38,3 mm de ancho (1,77 × 1,51 pulgadas). Mantener la proporción.</dd></div>
+          <div><dt>Hilos</dt><dd>Latón antiguo, café espresso y crema hueso. Elegir los tonos más cercanos en la paleta de Apliiq.</dd></div>
+          <div><dt>Espalda</dt><dd>Lisa, sin decoración.</dd></div>
+        </dl>
+      </section>
+    </div>
+    <div class="lower">
+      <section aria-labelledby="variants-title">
+        <h2 id="variants-title">Variantes propuestas</h2>
+        <p class="small">Cuerpo blanco con ribete en cuello y mangas. Confirma cada combinación en el catálogo al guardar.</p>
+        <table class="variants">
+          <thead><tr><th scope="col">Color en Apliiq</th><th scope="col">Tallas previstas</th></tr></thead>
+          <tbody>
+            <tr><td lang="en">White/Black</td><td>S, M, L, XL, 2XL, 3XL</td></tr>
+            <tr><td lang="en">White/Navy</td><td>S, M, L, XL, 2XL, 3XL</td></tr>
+            <tr><td lang="en">White/Red</td><td>S, M, L, XL, 2XL, 3XL</td></tr>
+          </tbody>
+        </table>
+      </section>
+      <section aria-labelledby="note-title">
+        <h2 id="note-title"><label for="production-note">Nota para producción</label></h2>
+        <textarea id="production-note" lang="en" readonly spellcheck="false">Flat embroidery on the wearer's left chest. Set the artwork to 45 mm high and approximately 38.3 mm wide, keeping the original proportions. Use the closest available thread colors to antique brass, espresso brown and bone cream. Leave the back blank.</textarea>
+        <button type="button" class="button" id="copy">Copiar nota en inglés</button><span class="copy-status" id="copy-status" role="status" aria-live="polite"></span>
+      </section>
+    </div>
+    <section class="instructions" aria-labelledby="save-title">
+      <h2 id="save-title">Guardar en Apliiq</h2>
+      <ol>
+        <li>Abre el modelo 5053 y elige los colores disponibles en <strong lang="en">Colors</strong>.</li>
+        <li>En <strong lang="en">Artwork → Upload artwork</strong>, sube el PNG de la llave. Selecciona <strong lang="en">Embroidery</strong>.</li>
+        <li>Coloca el diseño en el pecho izquierdo, ajusta las medidas y elige los tres hilos. Revisa la vista previa de cada color.</li>
+        <li>Pulsa <strong lang="en">Save design</strong> y guárdalo como <strong lang="en">The Room Key Tee — La Llave</strong>.</li>
+      </ol>
+    </section>
+  </main>
+  <footer><a href="https://help.apliiq.com/portal/en/kb/articles/get-started-with-the-new-product-customizer" target="_blank" rel="noopener noreferrer">Guía oficial del diseñador de Apliiq ↗</a></footer>
+  <script>
+    const includedArtwork = "";
+    const byId = id => document.getElementById(id);
+    const art = byId("art");
+    const file = byId("file");
+    const download = byId("download");
+    let localUrl = "";
+    let latestSelection = 0;
+
+    async function showArtwork(src, local, name) {
+      const selection = ++latestSelection;
+      const proof = new Image();
+      proof.src = src;
+      try {
+        await proof.decode();
+        if (selection !== latestSelection) {
+          if (local) URL.revokeObjectURL(src);
+          return;
+        }
+        art.src = src;
+        art.hidden = false;
+        byId("hint").hidden = true;
+        if (localUrl) URL.revokeObjectURL(localUrl);
+        localUrl = local ? src : "";
+        download.href = src;
+        download.download = name;
+        download.hidden = false;
+        byId("pick").textContent = "Cambiar PNG";
+        byId("file-status").textContent = local ? "Vista previa de " + name : "";
+      } catch {
+        if (local) URL.revokeObjectURL(src);
+        if (selection === latestSelection) byId("file-status").textContent = "No se pudo abrir ese PNG.";
+      }
+    }
+
+    file.addEventListener("change", async () => {
+      const selected = file.files[0];
+      if (!selected) return;
+      file.value = "";
+      const selection = ++latestSelection;
+      try {
+        const bytes = new Uint8Array(await selected.slice(0, 8).arrayBuffer());
+        if (selection !== latestSelection) return;
+        const pngSignature = [137,80,78,71,13,10,26,10];
+        if (!pngSignature.every((value, i) => bytes[i] === value)) {
+          byId("file-status").textContent = "Elige una imagen en formato PNG.";
+          return;
+        }
+        await showArtwork(URL.createObjectURL(selected), true, selected.name);
+      } catch {
+        if (selection === latestSelection) byId("file-status").textContent = "No se pudo leer ese archivo.";
+      }
+    });
+
+    byId("copy").addEventListener("click", async () => {
+      const note = byId("production-note");
+      let copied = false;
+      try {
+        await navigator.clipboard.writeText(note.value);
+        copied = true;
+      } catch {
+        note.focus();
+        note.select();
+        try { copied = document.execCommand("copy"); } catch { /* Text stays selected. */ }
+      }
+      byId("copy-status").textContent = copied ? "Nota copiada." : "Nota seleccionada. Usa la opción Copiar.";
+    });
+
+    if (includedArtwork.startsWith("data:image/png;base64,")) {
+      showArtwork(includedArtwork, false, "Chill-Monkey-La-Llave-Bordado-45mm.png");
+    }
+  </script>
+</body>
+</html>
