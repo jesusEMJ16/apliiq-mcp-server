@@ -1,4 +1,5 @@
 const fs = require("node:fs/promises");
+const { validateEmbroidery, inspectSavedDesign } = require("../dist/embroidery.js");
 
 const usage = `Run after npm run build:
   node scripts/embroidery.cjs lookup STYLE_CODE
@@ -17,48 +18,6 @@ function positiveId(value) {
   return Number.isSafeInteger(value) && value > 0;
 }
 
-function requireOnlyFields(value, allowed) {
-  if (Object.keys(value).some(key => !allowed.includes(key))) {
-    throw new Error("This command supports one plain embroidery design. Check the supported fields in --help.");
-  }
-}
-
-function validate(request, product) {
-  if (!positiveId(request.ProductId) || product.Id !== request.ProductId ||
-      !product.Code || product.Code !== request.ProductCode || !request.Name?.trim()) {
-    throw new Error("Confirm the product ID, product code and design name.");
-  }
-  if (!positiveId(request.ColorId) || !product.Colors?.some(color => color.Id === request.ColorId)) {
-    throw new Error("This garment color is not in the product catalog response.");
-  }
-  const [view] = request.Locations ?? [];
-  const [art] = view?.Artworks ?? [];
-  if (request.Locations?.length !== 1 || view?.Artworks?.length !== 1 ||
-      !positiveId(view.Id) || !product.Locations?.some(location => location.Id === view.Id) ||
-      !positiveId(art?.Id) || art.Service !== "embroidery" || !art.Note?.trim()) {
-    throw new Error("Use one verified view, one saved embroidery artwork and a production note.");
-  }
-  requireOnlyFields(request, ["ProductId", "ProductCode", "Name", "ColorId", "Locations"]);
-  requireOnlyFields(view, ["Id", "ImagePath", "Artworks"]);
-  requireOnlyFields(art, ["Id", "Service", "PrintColors", "Note"]);
-  const mockup = new URL(view.ImagePath);
-  if (mockup.protocol !== "https:" || !mockup.hostname || mockup.username || mockup.password) {
-    throw new Error("ImagePath must be an HTTPS URL for a finished-garment mockup.");
-  }
-  const available = product.Services?.find(service => service.Alt_Name === "embroidery")?.AvailableColors ?? [];
-  const threads = (art.PrintColors ?? "").split(",").map(color => color.trim().toLowerCase());
-  if (threads.length > 6 || threads.some(color =>
-    !/^#[0-9a-f]{6}$/.test(color) || !available.some(thread => thread.HexColorCode?.toLowerCase() === color))) {
-    throw new Error("Choose one to six thread hex codes from this product's embroidery palette.");
-  }
-  return {
-    ProductId: product.Id, ProductCode: product.Code, ColorId: request.ColorId, Name: request.Name,
-    Locations: [{ Id: view.Id, ImagePath: view.ImagePath, Artworks: [
-      { Id: art.Id, Service: "embroidery", Note: art.Note, PrintColors: threads.join(",") }
-    ] }]
-  };
-}
-
 async function run(client, command, argument) {
   if (command === "lookup") {
     const { Products } = await client.getProductsByStyle(argument);
@@ -74,16 +33,14 @@ async function run(client, command, argument) {
   const request = JSON.parse(await fs.readFile(argument, "utf8"));
   if (!positiveId(request.ProductId)) throw new Error("Enter a valid ProductId.");
   const product = await client.getProduct(request.ProductId);
-  const payload = validate(request, product);
+  const payload = validateEmbroidery(request, product);
   if (command === "check") return payload;
 
   const receipt = argument + ".receipt";
   await fs.writeFile(receipt, JSON.stringify({ status: "submitted-or-pending", name: payload.Name, color: payload.ColorId }), { flag: "wx", mode: 0o600 });
   const result = await client.saveEmbroidery(payload);
   await fs.writeFile(receipt, JSON.stringify(result, null, 2), "utf8");
-  if (!positiveId(result?.Id) || !Array.isArray(result.Variants) || !result.Variants.length ||
-      result.Variants.some(variant => !variant.Name || !variant.SKU) ||
-      !result.Locations?.some(view => view.ImagePath)) {
+  if (!inspectSavedDesign(result).complete) {
     throw new Error("Apliiq returned an incomplete design response. Check the receipt and your saved designs before retrying.");
   }
   return { Id: result.Id, Variants: result.Variants, receipt };

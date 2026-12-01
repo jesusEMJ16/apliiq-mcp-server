@@ -5,7 +5,8 @@ import type { CreateOrderPayload, McpToolResponse } from "../types";
 
 export function registerOrderTools(
   server: McpServer,
-  client: ApliiqClient
+  client: ApliiqClient,
+  allowOrderCreation = false
 ): void {
   // ── apliiq_list_orders ───────────────────────────────────────────────────
   server.registerTool(
@@ -159,6 +160,8 @@ Returns:
   );
 
   // ── apliiq_create_order ──────────────────────────────────────────────────
+  if (!allowOrderCreation) return;
+
   server.registerTool(
     "apliiq_create_order",
     {

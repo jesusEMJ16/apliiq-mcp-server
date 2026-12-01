@@ -2,6 +2,7 @@ import { APLIIQ_BASE_URL } from "./constants";
 import { buildAuthHeader } from "./auth";
 import type {
   ApliiqProduct,
+  EmbroideryRequest,
   ApliiqDesign,
   ApliiqOrder,
   OrderTracking,
@@ -31,6 +32,8 @@ export class ApliiqClient {
 
     const options: RequestInit = {
       method,
+      redirect: "error",
+      signal: AbortSignal.timeout(30000),
       headers: {
         Authorization: authHeader,
         Accept: "application/json",
@@ -50,22 +53,37 @@ export class ApliiqClient {
     }
 
     const text = await res.text();
-    return text ? (JSON.parse(text) as T) : ({} as T);
+    if (!text) return {} as T;
+    try {
+      return JSON.parse(text) as T;
+    } catch {
+      throw new Error("Apliiq returned a response that could not be read as JSON.");
+    }
   }
 
   // �� Products �������������������������������������������������������������
 
-  listProducts(): Promise<ApliiqProduct[]> {
-    return this.request<ApliiqProduct[]>("GET", "/api/Product/");
+  async listProducts(page = 1, pageSize = 25): Promise<ApliiqProduct[]> {
+    const query = new URLSearchParams({ PageNumber: String(page), PageSize: String(pageSize) });
+    return (await this.productResults(query)).Products;
   }
 
-  getProduct(productId: number): Promise<ApliiqProduct> {
-    return this.request<ApliiqProduct>("GET", `/v1/Product/${productId}`);
+  private async productResults(query: URLSearchParams): Promise<{ Products: ApliiqProduct[] }> {
+    const data = await this.request<{ Products?: ApliiqProduct[] } | ApliiqProduct[]>("GET", `/v1/Products?${query}`);
+    const products = Array.isArray(data) ? data : data?.Products;
+    if (!Array.isArray(products)) throw new Error("Apliiq returned an unexpected catalog response.");
+    return { Products: products };
+  }
+
+  async getProduct(productId: number): Promise<ApliiqProduct> {
+    const product = await this.request<ApliiqProduct>("GET", `/v1/Product/${productId}`);
+    if (product?.Id !== productId || !product.Code) throw new Error("Apliiq did not return the requested product.");
+    return product;
   }
 
   getProductsByStyle(styleCode: string): Promise<{ Products: ApliiqProduct[] }> {
     const query = new URLSearchParams({ StyleCode: styleCode });
-    return this.request("GET", `/v1/Products?${query}`);
+    return this.productResults(query);
   }
 
   // �� Artwork ��������������������������������������������������������������
@@ -84,17 +102,7 @@ export class ApliiqClient {
     return this.request<ApliiqDesign>("GET", `/api/Design/${designId}`);
   }
 
-  saveEmbroidery(payload: {
-    ProductId: number;
-    ProductCode: string;
-    Name: string;
-    ColorId: number;
-    Locations: {
-      Id: number;
-      ImagePath: string;
-      Artworks: { Id: number; Service: "embroidery"; PrintColors: string; Note: string }[];
-    }[];
-  }): Promise<ApliiqDesign & { Variants?: { Name: string; SKU: string }[] }> {
+  saveEmbroidery(payload: EmbroideryRequest): Promise<ApliiqDesign> {
     return this.request("POST", "/v1/Design", payload);
   }
 
@@ -131,7 +139,7 @@ export class ApliiqApiError extends Error {
     public readonly endpoint: string,
     public readonly body: string
   ) {
-    super(`Apliiq API ${status} on ${endpoint}: ${body}`);
+    super(`Apliiq API ${status} on ${endpoint.split("?")[0]}`);
     this.name = "ApliiqApiError";
   }
 }
@@ -150,7 +158,7 @@ export function handleError(error: unknown): string {
       case 429:
         return "Error 429 Rate Limit - demasiadas solicitudes, espera un momento.";
       default:
-        return `Error ${error.status} API - ${error.body || error.message}`;
+        return error.message;
     }
   }
   return `Error inesperado: ${error instanceof Error ? error.message : String(error)}`;

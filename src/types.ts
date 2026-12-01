@@ -61,11 +61,25 @@ export interface ApliiqProduct {
 
 // ─── Designs ─────────────────────────────────────────────────────────────────
 
+export interface EmbroideryRequest {
+  ProductId: number;
+  ProductCode: string;
+  ColorId: number;
+  Name: string;
+  Locations: {
+    Id: number;
+    ImagePath: string;
+    Artworks: { Id: number; Service: "embroidery"; PrintColors: string; Note: string }[];
+  }[];
+}
+
 export interface ApliiqDesign {
   Id: number;
   Name: string;
   ProductId: number;
   ColorId?: number;
+  Locations?: { Id: number; ImagePath?: string }[];
+  Variants?: { Name: string; SKU: string }[];
   ImagePath?: string;
   Status?: string;
   CreatedAt?: string;
@@ -123,16 +137,14 @@ export interface OrderTracking {
 
 export interface ArtworkUploadPayload {
   Name: string;
-  FileUrl?: string;
-  FileBase64?: string;
-  MimeType?: string;
+  ImagePath: string;
 }
 
 export interface ArtworkUploadResult {
   Id: number;
   Name: string;
-  Url?: string;
-  Status?: string;
+  WtoHRatio?: number;
+  DateCreated?: string;
 }
 
 // ─── MCP Response helpers ──────────────────────────────────────────────────────
